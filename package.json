@@ -1,0 +1,24 @@
+{
+  "name": "edusphere",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@edusphere/shared && npm run build --workspace=@edusphere/api && npm run build --workspace=@edusphere/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=@edusphere/api",
+    "dev:worker": "npm run dev:worker --workspace=@edusphere/api",
+    "dev:web": "npm run dev --workspace=@edusphere/web",
+    "db:migrate": "npm run db:migrate --workspace=@edusphere/api",
+    "db:seed": "npm run db:seed --workspace=@edusphere/api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
